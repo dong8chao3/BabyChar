@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "D:/HarmonyKeyStore/DC20260401.p12",
+          "storePassword": "0000001FE34153FC5E3FA4691C00BDBD70C47628303597F5E54F552E5B3A482E32544C516D1459EE58C2D57C803A2F",
+          "keyAlias": "dckeystore",
+          "keyPassword": "0000001F19B7DE6E5C8667EDD652042A28C3BEDF7610677BD3D311BEC7E25B7F682E5EE5D2E82F128869C48E7DA93B",
+          "signAlg": "SHA256withECDSA",
+          "profile": "D:/HarmonyKeyStore/BabyCharDebug.p7b",
+          "certpath": "D:/HarmonyKeyStore/DC20260401.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.0(20)",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
