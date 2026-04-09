@@ -1,5 +1,7 @@
+import { MaokenText } from '../components/MaokenText';
 import { RandomStudyPage } from './RandomStudy';
-import { SequenceStudy } from './SequenceStudy';
+import { BasicStudy } from './BasicStudy';
+
 
 @Entry
 @Component
@@ -12,8 +14,17 @@ struct Index {
     if (name === 'RandomStudy') {
       RandomStudyPage();
     } else if (name === 'SequenceStudy') {
-      SequenceStudy();
+      BasicStudy();
     }
+  }
+
+  @Builder
+  customTitle() {
+    MaokenText({
+      content: $r('app.string.mainTitle'),
+      fontColor: '#FFB6B6',
+      fontSize: 36
+    })
   }
 
   build() {
@@ -39,7 +50,7 @@ struct Index {
         .width('90%')
         .margin({ top: 12 })
       }
-      .title($r('app.string.mainTitle'))
+      .title(this.customTitle())
       .mode(NavigationMode.Auto)
       .navDestination(this.pageMap)
     }

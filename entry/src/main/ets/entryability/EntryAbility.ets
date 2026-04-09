@@ -28,6 +28,19 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       hilog.info(DOMAIN, 'testTag', 'Succeeded in loading the content.');
+
+      try {
+        const mainWindow = windowStage.getMainWindowSync();
+        const uiContext = mainWindow.getUIContext();
+
+        uiContext.getFont().registerFont({
+          familyName: 'MaokenAssortedSans',
+          familySrc: $rawfile('MaokenAssortedSans.otf')
+        });
+        console.info('register custom font succeed.');
+      } catch (error) {
+        console.error('register custom font failed' + JSON.stringify(error));
+      }
     });
   }
 

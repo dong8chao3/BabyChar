@@ -15,6 +15,10 @@
     {
       "name": "mainTitle",
       "value": "BabyChar"
+    },
+    {
+      "name": "none",
+      "value": "none"
     }
   ]
 }

@@ -1,13 +1,16 @@
+import { MaokenText } from "../components/MaokenText";
 
 @Component
 export struct RandomStudyPage {
-  @Consume('navPathStack') navPathStack:NavPathStack;
+  @Consume('navPathStack') navPathStack: NavPathStack;
   context = this.getUIContext().getHostContext();
 
   build() {
     NavDestination() {
       Column() {
-        Text('RandomStudy')
+        MaokenText( {
+          content: 'RandomStudy',
+        } )
       }
       .width('100%')
       .height('100%')

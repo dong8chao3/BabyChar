@@ -1,5 +1,5 @@
 @Component
-export struct SequenceStudy {
+export struct BasicStudy {
   @Consume('navPathStack') navPathStack:NavPathStack;
   context = this.getUIContext().getHostContext();
 
