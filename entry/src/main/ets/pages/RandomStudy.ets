@@ -61,7 +61,12 @@ export struct RandomStudyPage {
               .value(this.selectedLetterGroup)
               .selected(0)
               .fontColor($r('app.color.maoken_font_color'))
-              .selectedOptionFont({size: 16, weight: 400})
+              .font({ family: 'MaokenAssortedSans', size: 16 })
+              .optionFontColor($r('app.color.maoken_font_color'))
+              .optionFont({ family: 'MaokenAssortedSans', size: 16 })
+              .selectedOptionBgColor($r('app.color.btn_bg'))
+              .selectedOptionFont({ family: 'MaokenAssortedSans', size: 16 })
+              .selectedOptionFontColor($r('app.color.maoken_font_color'))
               .divider(null)
               .width('100%')
               .onSelect((index: number, text?: string | undefined) => {
