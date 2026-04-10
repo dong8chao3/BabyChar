@@ -36,34 +36,30 @@ struct Index {
   }
 
   build() {
-    Column() {
-      Navigation(this.navPathStack) {
-        List({ space: 12 }) {
-          ForEach(this.pages, (item: string) => {
-            ListItem() {
-              Button() {
-                MaokenText({
-                  content: item
-                })
-              }
-              .width('100%')
-              .height(72)
-              .backgroundColor('#ffd966')
-              .onClick(() => {
-                this.navPathStack.pushPath({ name: item });
+    Navigation(this.navPathStack) {
+      List({ space: 12 }) {
+        ForEach(this.pages, (item: string) => {
+          ListItem() {
+            Button() {
+              MaokenText({
+                content: item
               })
             }
-          })
-        }
-        .width('90%')
-        .margin({ top: 12 })
+            .width('100%')
+            .height(72)
+            .backgroundColor('#ffd966')
+            .onClick(() => {
+              this.navPathStack.pushPath({ name: item });
+            })
+          }
+        })
       }
-      .title(this.customTitle())
-      .mode(NavigationMode.Auto)
-      .navDestination(this.pageMap)
+      .width('90%')
+      .margin({ top: 12 })
     }
-    .height('100%')
-    .width('100%')
+    .title(this.customTitle())
     .backgroundColor('#e6f7ff')
+    .mode(NavigationMode.Auto)
+    .navDestination(this.pageMap)
   }
 }
