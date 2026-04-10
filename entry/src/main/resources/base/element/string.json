@@ -19,6 +19,14 @@
     {
       "name": "none",
       "value": "none"
+    },
+    {
+      "name": "RandomStudyTitle",
+      "value": "RandomStudy"
+    },
+    {
+      "name": "BasicStudyTitle",
+      "value": "BasicStudy"
     }
   ]
 }

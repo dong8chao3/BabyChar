@@ -7,6 +7,14 @@
     {
       "name": "none",
       "value": "none"
+    },
+    {
+      "name": "RandomStudyTitle",
+      "value": "随机学习"
+    },
+    {
+      "name": "BasicStudyTitle",
+      "value": "基础学习"
     }
   ]
 }

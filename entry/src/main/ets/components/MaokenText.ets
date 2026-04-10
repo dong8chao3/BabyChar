@@ -28,7 +28,7 @@ export struct MaokenText {
   build() {
     Text(this.displayText)
       .fontFamily('MaokenAssortedSans')
-      .fontSize(this.fontSize ?? 16)
-      .fontColor(this.fontColor ?? Color.Black)
+      .fontSize(this.fontSize ?? 28)
+      .fontColor(this.fontColor ?? '#FFB6B6')
   }
 }
