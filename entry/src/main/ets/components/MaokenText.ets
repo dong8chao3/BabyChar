@@ -29,6 +29,6 @@ export struct MaokenText {
     Text(this.displayText)
       .fontFamily('MaokenAssortedSans')
       .fontSize(this.fontSize ?? 28)
-      .fontColor(this.fontColor ?? '#FFB6B6')
+      .fontColor(this.fontColor ?? $r('app.color.maoken_font_color'))
   }
 }

@@ -9,7 +9,6 @@ export struct BasicStudy {
   customTitle() {
     MaokenText({
       content: $r('app.string.BasicStudyTitle'),
-      fontColor: '#FFB6B6',
       fontSize: 36
     })
   }
@@ -23,7 +22,7 @@ export struct BasicStudy {
       .height('100%')
     }
     .title(this.customTitle())
-    .backgroundColor('#e6f7ff')
+    .backgroundColor($r('app.color.app_bg'))
     .onBackPressed(() => {
       const popDestinationInfo = this.navPathStack.pop();
       console.info(JSON.stringify(popDestinationInfo));

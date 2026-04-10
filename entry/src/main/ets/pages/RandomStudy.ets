@@ -7,6 +7,7 @@ export struct RandomStudyPage {
   context = this.getUIContext().getHostContext();
   @State chars: string = '';
   @State index: number = 0;
+  @State selectedLetterGroup: string = '拼音声母';
   private audioManager = AudioManager;
 
   private updateChar(): void {
@@ -43,7 +44,6 @@ export struct RandomStudyPage {
   customTitle() {
     MaokenText({
       content: $r('app.string.RandomStudyTitle'),
-      fontColor: '#FFB6B6',
       fontSize: 36
     })
   }
@@ -58,15 +58,18 @@ export struct RandomStudyPage {
               {value: '拼音韵母'},
               {value: '小写英文字母'},
               {value: '大写英文字母'},])
+              .value(this.selectedLetterGroup)
               .selected(0)
-              .font({ size: 16, weight: 500 })
-              .fontColor('#182431')
+              .fontColor($r('app.color.maoken_font_color'))
               .selectedOptionFont({size: 16, weight: 400})
               .divider(null)
               .width('100%')
               .onSelect((index: number, text?: string | undefined) => {
                 console.info('Select:' + index);
                 this.index = index;
+                if (text) {
+                  this.selectedLetterGroup = text;
+                }
                 this.updateChar();
               })
           }
@@ -81,27 +84,21 @@ export struct RandomStudyPage {
             Text(this.chars)
               .id('CharText')
               .fontSize($r('app.float.page_text_font_size'))
-              .fontWeight(FontWeight.Bold)
-              .alignRules({
-                center: { anchor: '__container__', align: VerticalAlign.Center },
-                middle: { anchor: '__container__', align: HorizontalAlign.Center }
-              })
-              .animation({
-                duration: 500,
-                curve: Curve.EaseInOut
-              })
+              .fontFamily('MaokenAssortedSans')
+              .fontColor($r('app.color.maoken_font_color'))
+
             Button() {
-              Text('播放')
-                .fontSize(30)
-                .fontWeight(FontWeight.Bold)
+              MaokenText({
+                content: '播放',
+              })
             }
             .type(ButtonType.Capsule)
             .margin({
               top: 20
             })
-            .backgroundColor('#0D9FFB')
+            .backgroundColor($r('app.color.btn_bg'))
             .width('40%')
-            .height('5%')
+            .height('10%')
             .onClick(() => {
               if (this.index === 2) {
                 this.audioManager.play('letters/' + this.chars.toString().toUpperCase());
@@ -111,18 +108,19 @@ export struct RandomStudyPage {
                 this.audioManager.play(this.chars.toString());
               }
             })
+
             Button() {
-              Text('换')
-                .fontSize(30)
-                .fontWeight(FontWeight.Bold)
+              MaokenText({
+                content: '换'
+              })
             }
             .type(ButtonType.Capsule)
             .margin({
               top: 20
             })
-            .backgroundColor('#0D9FFB')
+            .backgroundColor($r('app.color.btn_bg'))
             .width('40%')
-            .height('5%')
+            .height('10%')
             .onClick(() => {
               this.updateChar();
             })
@@ -135,7 +133,7 @@ export struct RandomStudyPage {
       .height('100%')
     }
     .title(this.customTitle())
-    .backgroundColor('#e6f7ff')
+    .backgroundColor($r('app.color.app_bg'))
     .onBackPressed(() => {
       const popDestinationInfo = this.navPathStack.pop();
       console.info(JSON.stringify(popDestinationInfo));

@@ -3,6 +3,18 @@
     {
       "name": "start_window_background",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "app_bg",
+      "value": "#E6F7FF"
+    },
+    {
+      "name": "btn_bg",
+      "value": "#FFD966"
+    },
+    {
+      "name": "maoken_font_color",
+      "value": "#FFB6B6"
     }
   ]
 }

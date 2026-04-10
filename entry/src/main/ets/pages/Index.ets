@@ -30,7 +30,6 @@ struct Index {
   customTitle() {
     MaokenText({
       content: $r('app.string.mainTitle'),
-      fontColor: '#FFB6B6',
       fontSize: 36
     })
   }
@@ -47,7 +46,7 @@ struct Index {
             }
             .width('100%')
             .height(72)
-            .backgroundColor('#ffd966')
+            .backgroundColor($r('app.color.btn_bg'))
             .onClick(() => {
               this.navPathStack.pushPath({ name: item });
             })
@@ -58,7 +57,7 @@ struct Index {
       .margin({ top: 12 })
     }
     .title(this.customTitle())
-    .backgroundColor('#e6f7ff')
+    .backgroundColor($r('app.color.app_bg'))
     .mode(NavigationMode.Auto)
     .navDestination(this.pageMap)
   }
