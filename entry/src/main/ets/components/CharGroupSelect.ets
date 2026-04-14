@@ -1,3 +1,5 @@
+import { SymbolGlyphModifier } from '@kit.ArkUI';
+
 interface SelectOption {
   value: string;
 };
@@ -8,6 +10,10 @@ export struct CharGroupSelect {
   @Prop selectedValue: string = '拼音声母';
   // 外部传入的选中回调
   onSelectChange?: (index: number, text: string) => void;
+
+  private symbolModifier: SymbolGlyphModifier =
+    new SymbolGlyphModifier($r('sys.symbol.chevron_down'))
+    .fontColor([$r('app.color.maoken_font_color')]);
 
   // 使用接口类型
   private selectOptions: SelectOption[] = [
@@ -28,6 +34,7 @@ export struct CharGroupSelect {
       .selectedOptionBgColor($r('app.color.btn_bg'))
       .selectedOptionFont({ family: 'MaokenAssortedSans', size: 16 })
       .selectedOptionFontColor($r('app.color.maoken_font_color'))
+      .arrowModifier(this.symbolModifier)
       .divider(null)
       .width('100%')
       .onSelect((index: number, text?: string | undefined) => {

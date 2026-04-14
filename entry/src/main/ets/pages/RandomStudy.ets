@@ -1,11 +1,20 @@
-import { MaokenText } from '../components/MaokenText'
 import { CharGroupSelect } from '../components/CharGroupSelect'
 import  AudioManager  from '../services/AudioManager'
+import { TextModifier } from '@kit.ArkUI';
+import { MaokenText } from '../components/MaokenText';
 
 
 @Component
 export struct RandomStudyPage {
-  @Consume('navPathStack') navPathStack: NavPathStack;
+  @Consume('navPathStack')
+  navPathStack: NavPathStack;
+
+  @Consume('titleModifier')
+  titleModifier: TextModifier;
+
+  @Consume('symbolModifier')
+  private symbolModifier: SymbolGlyphModifier;
+
   context = this.getUIContext().getHostContext();
   @State chars: string = '';
   @State index: number = 0;
@@ -41,13 +50,6 @@ export struct RandomStudyPage {
     this.audioManager.release();
   }
 
-  @Builder
-  customTitle() {
-    MaokenText({
-      content: $r('app.string.RandomStudyTitle'),
-      fontSize: 36
-    })
-  }
 
   build() {
     NavDestination() {
@@ -125,8 +127,13 @@ export struct RandomStudyPage {
       .width('100%')
       .height('100%')
     }
-    .title(this.customTitle())
+    .title($r('app.string.RandomStudyTitle'),
+      {
+        mainTitleModifier: this.titleModifier
+      }
+    )
     .backgroundColor($r('app.color.app_bg'))
+    .backButtonIcon(this.symbolModifier)
     .onBackPressed(() => {
       const popDestinationInfo = this.navPathStack.pop();
       console.info(JSON.stringify(popDestinationInfo));

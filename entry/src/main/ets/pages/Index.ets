@@ -2,12 +2,28 @@ import { MaokenText } from '../components/MaokenText';
 import { RandomStudyPage } from './RandomStudy';
 import { BasicStudy } from './BasicStudy';
 import { strFromRes } from '../utils/StrUtil';
+import { SymbolGlyphModifier, TextModifier } from '@kit.ArkUI';
 
 
 @Entry
 @Component
 struct Index {
-  @Provide('navPathStack') navPathStack: NavPathStack = new NavPathStack();
+  @Provide('navPathStack')
+  navPathStack: NavPathStack = new NavPathStack();
+
+  @Provide('titleModifier')
+  titleModifier: TextModifier =
+    new TextModifier()
+      .fontFamily('MaokenAssortedSans')
+      .fontColor($r('app.color.maoken_font_color'))
+      .fontSize(30)
+
+  @Provide('symbolModifier')
+  private symbolModifier: SymbolGlyphModifier =
+    new SymbolGlyphModifier($r('sys.symbol.chevron_left'))
+      .fontColor([$r('app.color.maoken_font_color')])
+      .fontSize(30);
+
   private pages: Array<string> = [];
   private context?: Context = undefined;
 

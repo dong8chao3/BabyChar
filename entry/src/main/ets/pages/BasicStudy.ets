@@ -1,10 +1,19 @@
 import { CharGroupSelect } from '../components/CharGroupSelect';
 import { MaokenText } from '../components/MaokenText'
 import  AudioManager  from '../services/AudioManager'
+import { TextModifier } from '@kit.ArkUI';
 
 @Component
 export struct BasicStudy {
-  @Consume('navPathStack') navPathStack:NavPathStack;
+  @Consume('navPathStack')
+  navPathStack:NavPathStack;
+
+  @Consume('titleModifier')
+  titleModifier: TextModifier;
+
+  @Consume('symbolModifier')
+  private symbolModifier: SymbolGlyphModifier;
+
   context = this.getUIContext().getHostContext();
   @State index: number = 0;
   @State selectedLetterGroup: string = '拼音声母';
@@ -74,9 +83,11 @@ export struct BasicStudy {
       Grid() {
         ForEach(this.charGroup, (initial: string, index: number) => {
           GridItem() {
-            Text(initial)
-              .font({ family: 'MaokenAssortedSans', size: 30 })
+            Button(initial)
+              .fontFamily('MaokenAssortedSans')
               .fontColor($r('app.color.maoken_font_color'))
+              .fontSize(20)
+              .backgroundColor($r('app.color.btn_bg'))
           }
           .width('100%')
           .height(60)
@@ -92,14 +103,19 @@ export struct BasicStudy {
           })
         }, (initial: string, index: number) => initial + index.toString())
       }
-      .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
-      .rowsGap(12)
-      .columnsGap(12)
-      .padding(16)
+      .columnsTemplate('1fr 1fr 1fr')
+      .rowsGap(6)
+      .columnsGap(6)
+      .padding(6)
       .width('100%')
       .height('auto')
     }
-    .title(this.customTitle())
+    .title($r('app.string.BasicStudyTitle'),
+      {
+        mainTitleModifier: this.titleModifier
+      }
+    )
+    .backButtonIcon(this.symbolModifier)
     .backgroundColor($r('app.color.app_bg'))
     .onBackPressed(() => {
       const popDestinationInfo = this.navPathStack.pop();
