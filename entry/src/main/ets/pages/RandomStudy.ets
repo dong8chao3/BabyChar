@@ -1,5 +1,7 @@
 import { MaokenText } from '../components/MaokenText'
+import { CharGroupSelect } from '../components/CharGroupSelect'
 import  AudioManager  from '../services/AudioManager'
+
 
 @Component
 export struct RandomStudyPage {
@@ -36,7 +38,6 @@ export struct RandomStudyPage {
   }
 
   aboutToDisappear() {
-    // 页面销毁时清理资源
     this.audioManager.release();
   }
 
@@ -53,30 +54,17 @@ export struct RandomStudyPage {
       Column() {
         Row() {
           Column() {
-            Select([
-              {value: '拼音声母'},
-              {value: '拼音韵母'},
-              {value: '小写英文字母'},
-              {value: '大写英文字母'},])
-              .value(this.selectedLetterGroup)
-              .selected(0)
-              .fontColor($r('app.color.maoken_font_color'))
-              .font({ family: 'MaokenAssortedSans', size: 16 })
-              .optionFontColor($r('app.color.maoken_font_color'))
-              .optionFont({ family: 'MaokenAssortedSans', size: 16 })
-              .selectedOptionBgColor($r('app.color.btn_bg'))
-              .selectedOptionFont({ family: 'MaokenAssortedSans', size: 16 })
-              .selectedOptionFontColor($r('app.color.maoken_font_color'))
-              .divider(null)
-              .width('100%')
-              .onSelect((index: number, text?: string | undefined) => {
+            CharGroupSelect({
+              selectedValue: this.selectedLetterGroup,
+              onSelectChange: (index: number, text?: string | undefined) => {
                 console.info('Select:' + index);
                 this.index = index;
                 if (text) {
                   this.selectedLetterGroup = text;
                 }
                 this.updateChar();
-              })
+              }
+            });
           }
           .width('80%')
         }
