@@ -39,6 +39,10 @@
     {
       "name": "Change",
       "value": "换"
+    },
+    {
+      "name": "AppName",
+      "value": "宝宝字母"
     }
   ]
 }

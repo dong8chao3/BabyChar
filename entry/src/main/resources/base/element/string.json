@@ -51,6 +51,10 @@
     {
       "name": "Change",
       "value": "change"
+    },
+    {
+      "name": "AppName",
+      "value": "BabyChar"
     }
   ]
 }
