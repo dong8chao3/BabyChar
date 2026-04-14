@@ -1,4 +1,5 @@
 import { SymbolGlyphModifier } from '@kit.ArkUI';
+import { strFromRes } from '../utils/StrUtil';
 
 interface SelectOption {
   value: string;
@@ -6,8 +7,10 @@ interface SelectOption {
 
 @Component
 export struct CharGroupSelect {
+  context = this.getUIContext().getHostContext();
   // 当前选中的值
-  @Prop selectedValue: string = '拼音声母';
+  @Prop selectedValue: string = strFromRes($r('app.string.PinyinInitial'), this.context);
+
   // 外部传入的选中回调
   onSelectChange?: (index: number, text: string) => void;
 
@@ -17,10 +20,10 @@ export struct CharGroupSelect {
 
   // 使用接口类型
   private selectOptions: SelectOption[] = [
-    { value: '拼音声母' },
-    { value: '拼音韵母' },
-    { value: '小写英文字母' },
-    { value: '大写英文字母' }
+    { value: strFromRes($r('app.string.PinyinInitial'), this.context)},
+    { value: strFromRes($r('app.string.PinyinFinal'), this.context)},
+    { value: strFromRes($r('app.string.Lowercase'), this.context)},
+    { value: strFromRes($r('app.string.Uppercase'), this.context)}
   ];
 
   build() {

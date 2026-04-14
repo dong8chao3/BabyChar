@@ -15,6 +15,22 @@
     {
       "name": "BasicStudyTitle",
       "value": "基础学习"
+    },
+    {
+      "name": "PinyinInitial",
+      "value": "拼音声母"
+    },
+    {
+      "name": "PinyinFinal",
+      "value": "拼音韵母"
+    },
+    {
+      "name": "Uppercase",
+      "value": "大写字母"
+    },
+    {
+      "name": "Lowercase",
+      "value": "小写字母"
     }
   ]
 }

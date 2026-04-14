@@ -27,6 +27,22 @@
     {
       "name": "BasicStudyTitle",
       "value": "BasicStudy"
+    },
+    {
+      "name": "PinyinInitial",
+      "value": "Pinyin Inital"
+    },
+    {
+      "name": "PinyinFinal",
+      "value": "Pinyin Final"
+    },
+    {
+      "name": "Uppercase",
+      "value": "uppercase"
+    },
+    {
+      "name": "Lowercase",
+      "value": "lower case"
     }
   ]
 }

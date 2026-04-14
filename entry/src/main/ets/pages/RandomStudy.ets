@@ -2,6 +2,7 @@ import { CharGroupSelect } from '../components/CharGroupSelect'
 import  AudioManager  from '../services/AudioManager'
 import { TextModifier } from '@kit.ArkUI';
 import { MaokenText } from '../components/MaokenText';
+import { strFromRes } from '../utils/StrUtil';
 
 
 @Component
@@ -16,9 +17,10 @@ export struct RandomStudyPage {
   private symbolModifier: SymbolGlyphModifier;
 
   context = this.getUIContext().getHostContext();
+
   @State chars: string = '';
   @State index: number = 0;
-  @State selectedLetterGroup: string = '拼音声母';
+  @State selectedLetterGroup: string = strFromRes($r('app.string.PinyinInitial'), this.context);
   private audioManager = AudioManager;
 
   private updateChar(): void {
