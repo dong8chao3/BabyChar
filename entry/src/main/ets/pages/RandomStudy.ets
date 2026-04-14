@@ -86,7 +86,7 @@ export struct RandomStudyPage {
 
             Button() {
               MaokenText({
-                content: '播放',
+                content: strFromRes($r('app.string.Play'), this.context),
               })
             }
             .type(ButtonType.Capsule)
@@ -108,7 +108,7 @@ export struct RandomStudyPage {
 
             Button() {
               MaokenText({
-                content: '换'
+                content: strFromRes($r('app.string.Change'), this.context),
               })
             }
             .type(ButtonType.Capsule)

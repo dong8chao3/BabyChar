@@ -31,6 +31,14 @@
     {
       "name": "Lowercase",
       "value": "小写字母"
+    },
+    {
+      "name": "Play",
+      "value": "播放"
+    },
+    {
+      "name": "Change",
+      "value": "换"
     }
   ]
 }

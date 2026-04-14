@@ -43,6 +43,14 @@
     {
       "name": "Lowercase",
       "value": "lower case"
+    },
+    {
+      "name": "Play",
+      "value": "play"
+    },
+    {
+      "name": "Change",
+      "value": "change"
     }
   ]
 }
