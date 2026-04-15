@@ -19,7 +19,7 @@ class AudioManager {
     };
 
     try {
-      this.soundPool = await media.createSoundPool(100, audioRendererInfo);
+      this.soundPool = await media.createSoundPool(1, audioRendererInfo);
 
       for (const name of this.audioFiles.shengMu) {
         await this.loadSound(context, name, 'mp3');

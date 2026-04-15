@@ -1,4 +1,3 @@
-import { MaokenText } from '../components/MaokenText';
 import { RandomStudyPage } from './RandomStudy';
 import { BasicStudy } from './BasicStudy';
 import { strFromRes } from '../utils/StrUtil';
@@ -66,37 +65,32 @@ struct Index {
     }
   }
 
-  @Builder
-  customTitle() {
-    MaokenText({
-      content: $r('app.string.mainTitle'),
-      fontSize: 36
-    })
-  }
-
   build() {
     Navigation(this.navPathStack) {
       List({ space: 12 }) {
         ForEach(this.pages, (item: string) => {
           ListItem() {
-            Button() {
-              MaokenText({
-                content: item
+            Button(item)
+              .fontColor($r('app.color.maoken_font_color'))
+              .fontFamily('MaokenAssortedSans')
+              .fontSize(36)
+              .width('100%')
+              .height(72)
+              .backgroundColor($r('app.color.btn_bg'))
+              .onClick(() => {
+                this.navPathStack.pushPath({ name: item });
               })
-            }
-            .width('100%')
-            .height(72)
-            .backgroundColor($r('app.color.btn_bg'))
-            .onClick(() => {
-              this.navPathStack.pushPath({ name: item });
-            })
           }
         })
       }
       .width('90%')
       .margin({ top: 12 })
     }
-    .title(this.customTitle())
+    .title($r('app.string.mainTitle'),
+      {
+        mainTitleModifier: this.titleModifier
+      }
+    )
     .backgroundColor($r('app.color.app_bg'))
     .mode(NavigationMode.Auto)
     .navDestination(this.pageMap)
