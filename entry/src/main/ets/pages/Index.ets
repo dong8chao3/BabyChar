@@ -3,6 +3,7 @@ import { RandomStudyPage } from './RandomStudy';
 import { BasicStudy } from './BasicStudy';
 import { strFromRes } from '../utils/StrUtil';
 import { SymbolGlyphModifier, TextModifier } from '@kit.ArkUI';
+import { mediaquery } from '@kit.ArkUI'
 
 
 @Entry
@@ -19,18 +20,41 @@ struct Index {
       .fontSize(30)
 
   @Provide('symbolModifier')
-  private symbolModifier: SymbolGlyphModifier =
+  symbolModifier: SymbolGlyphModifier =
     new SymbolGlyphModifier($r('sys.symbol.chevron_left'))
       .fontColor([$r('app.color.maoken_font_color')])
       .fontSize(30);
 
+  @Provide('isLandscape')
+  isLandscape: boolean = false;
+
   private pages: Array<string> = [];
   private context?: Context = undefined;
 
+  private listener: mediaquery.MediaQueryListener =
+    this.getUIContext().getMediaQuery().matchMediaSync('(orientation: landscape)');
+
+  onDirectionChange(mediaQueryResult: mediaquery.MediaQueryResult) {
+    if (mediaQueryResult.matches) {
+      this.isLandscape = true;
+    } else {
+      this.isLandscape = false;
+    }
+  }
+
   aboutToAppear(): void {
     this.context = this.getUIContext().getHostContext();
+
+    let func = (mediaQueryResult: mediaquery.MediaQueryResult): void => this.onDirectionChange(mediaQueryResult);
+    this.listener.on('change', func);
+
     this.pages.push(strFromRes($r('app.string.RandomStudyTitle'), this.context))
     this.pages.push(strFromRes($r('app.string.BasicStudyTitle'), this.context))
+  }
+
+  aboutToDisappear(): void {
+    this.listener.off('change');
+    this.isLandscape = false;
   }
 
   @Builder

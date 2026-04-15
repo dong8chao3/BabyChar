@@ -14,6 +14,9 @@ export struct BasicStudy {
   @Consume('symbolModifier')
   private symbolModifier: SymbolGlyphModifier;
 
+  @Consume('isLandscape')
+  isLandscape: boolean;
+
   context = this.getUIContext().getHostContext();
   @State index: number = 0;
   @State selectedLetterGroup: string = '拼音声母';
@@ -67,48 +70,50 @@ export struct BasicStudy {
 
   build() {
     NavDestination() {
-      CharGroupSelect({
-        selectedValue: this.selectedLetterGroup,
-        onSelectChange: (index: number, text?: string | undefined) => {
-          console.info('Select:' + index);
-          this.index = index;
-          this.currentIndex = index;
-          if (text) {
-            this.selectedLetterGroup = text;
-          }
-          this.updateCharGroup()
-        }
-      }).width('80%')
-
-      Grid() {
-        ForEach(this.charGroup, (initial: string, index: number) => {
-          GridItem() {
-            Button(initial)
-              .fontFamily('MaokenAssortedSans')
-              .fontColor($r('app.color.maoken_font_color'))
-              .fontSize(20)
-              .backgroundColor($r('app.color.btn_bg'))
-          }
-          .width('100%')
-          .height(60)
-          .padding(8)
-          .onClick(() => {
-            if (this.index === 2) {
-              this.audioManager.play('letters/' + initial.toUpperCase());
-            } else if (this.index === 3){
-              this.audioManager.play('letters/' + initial);
-            } else {
-              this.audioManager.play(initial);
+      Flex({ direction: FlexDirection.Column, justifyContent: FlexAlign.Center }) {
+        CharGroupSelect({
+          selectedValue: this.selectedLetterGroup,
+          onSelectChange: (index: number, text?: string | undefined) => {
+            console.info('Select:' + index);
+            this.index = index;
+            this.currentIndex = index;
+            if (text) {
+              this.selectedLetterGroup = text;
             }
-          })
-        }, (initial: string, index: number) => initial + index.toString())
+            this.updateCharGroup()
+          }
+        }).width('80%')
+
+        Grid() {
+          ForEach(this.charGroup, (initial: string, index: number) => {
+            GridItem() {
+              Button(initial)
+                .fontFamily('MaokenAssortedSans')
+                .fontColor($r('app.color.maoken_font_color'))
+                .fontSize(20)
+                .backgroundColor($r('app.color.btn_bg'))
+                .width('100%')
+                .height(30)
+            }
+            .padding(2)
+            .onClick(() => {
+              if (this.index === 2) {
+                this.audioManager.play('letters/' + initial.toUpperCase());
+              } else if (this.index === 3) {
+                this.audioManager.play('letters/' + initial);
+              } else {
+                this.audioManager.play(initial);
+              }
+            })
+          }, (initial: string, index: number) => initial + index.toString())
+        }
+        .columnsTemplate(this.isLandscape ? '1fr 1fr 1fr 1fr 1fr' : '1fr 1fr 1fr')
+        .rowsGap(4)
+        .columnsGap(2)
+        .padding(2)
+        .width('100%')
+        .layoutWeight(1)
       }
-      .columnsTemplate('1fr 1fr 1fr')
-      .rowsGap(6)
-      .columnsGap(6)
-      .padding(6)
-      .width('100%')
-      .height('auto')
     }
     .title($r('app.string.BasicStudyTitle'),
       {

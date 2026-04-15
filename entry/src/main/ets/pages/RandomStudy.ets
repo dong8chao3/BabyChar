@@ -1,7 +1,6 @@
 import { CharGroupSelect } from '../components/CharGroupSelect'
 import  AudioManager  from '../services/AudioManager'
 import { TextModifier } from '@kit.ArkUI';
-import { MaokenText } from '../components/MaokenText';
 import { strFromRes } from '../utils/StrUtil';
 import { window } from '@kit.ArkUI'
 import { common } from '@kit.AbilityKit'
@@ -18,13 +17,15 @@ export struct RandomStudyPage {
   @Consume('symbolModifier')
   private symbolModifier: SymbolGlyphModifier;
 
+  @Consume('isLandscape')
+  isLandscape: boolean;
+
   context = this.getUIContext().getHostContext();
 
   @State chars: string = '';
   @State index: number = 0;
   @State selectedLetterGroup: string = strFromRes($r('app.string.PinyinInitial'), this.context);
   private audioManager = AudioManager;
-  @State isLandscape: boolean = false;
   private aContext = this.context as common.UIAbilityContext;
   private windowObj =  this.aContext.windowStage.getMainWindowSync();
 
@@ -44,14 +45,6 @@ export struct RandomStudyPage {
 
   async aboutToAppear() {
     try {
-      const rect = this.windowObj.getWindowProperties().windowRect;
-      this.isLandscape = rect.width > rect.height;
-
-      this.windowObj.on('windowSizeChange', (size: window.Size) => {
-        this.isLandscape = size.width > size.height;
-        console.debug("window size changed, isLandscape is %s", this.isLandscape);
-      })
-
       // 获取上下文并初始化 SoundPool
       let context = this.getUIContext().getHostContext();
       await this.audioManager.init(context);
