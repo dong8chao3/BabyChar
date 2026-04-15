@@ -37,6 +37,10 @@ export default class EntryAbility extends UIAbility {
           familyName: 'MaokenAssortedSans',
           familySrc: $rawfile('MaokenAssortedSans.otf')
         });
+        uiContext.getFont().registerFont({
+          familyName: 'WenXinXiLe',
+          familySrc: $rawfile('WenXinXiLe.ttf')
+        });
         console.info('register custom font succeed.');
       } catch (error) {
         console.error('register custom font failed' + JSON.stringify(error));

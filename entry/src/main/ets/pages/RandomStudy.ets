@@ -136,7 +136,7 @@ export struct RandomStudyPage {
             Text(this.chars)
               .id('CharText')
               .fontSize($r('app.float.page_text_font_size'))
-              .fontFamily('MaokenAssortedSans')
+              .fontFamily('WenXinXiLe')
               .fontColor(this.textColor)
               .scale({ x: this.textScale, y: this.textScale })
               .translate({ y: this.textTranslateY })
