@@ -3,6 +3,8 @@ import  AudioManager  from '../services/AudioManager'
 import { TextModifier } from '@kit.ArkUI';
 import { MaokenText } from '../components/MaokenText';
 import { strFromRes } from '../utils/StrUtil';
+import { window } from '@kit.ArkUI'
+import { common } from '@kit.AbilityKit'
 
 
 @Component
@@ -22,6 +24,9 @@ export struct RandomStudyPage {
   @State index: number = 0;
   @State selectedLetterGroup: string = strFromRes($r('app.string.PinyinInitial'), this.context);
   private audioManager = AudioManager;
+  @State isLandscape: boolean = false;
+  private aContext = this.context as common.UIAbilityContext;
+  private windowObj =  this.aContext.windowStage.getMainWindowSync();
 
   private updateChar(): void {
     if (this.index === 0) {
@@ -39,6 +44,14 @@ export struct RandomStudyPage {
 
   async aboutToAppear() {
     try {
+      const rect = this.windowObj.getWindowProperties().windowRect;
+      this.isLandscape = rect.width > rect.height;
+
+      this.windowObj.on('windowSizeChange', (size: window.Size) => {
+        this.isLandscape = size.width > size.height;
+        console.debug("window size changed, isLandscape is %s", this.isLandscape);
+      })
+
       // 获取上下文并初始化 SoundPool
       let context = this.getUIContext().getHostContext();
       await this.audioManager.init(context);
@@ -49,6 +62,7 @@ export struct RandomStudyPage {
   }
 
   aboutToDisappear() {
+    this.windowObj.off('windowSizeChange');
     this.audioManager.release();
   }
 
@@ -84,43 +98,41 @@ export struct RandomStudyPage {
               .fontFamily('MaokenAssortedSans')
               .fontColor($r('app.color.maoken_font_color'))
 
-            Button() {
-              MaokenText({
-                content: strFromRes($r('app.string.Play'), this.context),
+            Button($r('app.string.Play'))
+              .fontFamily('MaokenAssortedSans')
+              .fontColor($r('app.color.maoken_font_color'))
+              .fontSize(30)
+              .type(ButtonType.Capsule)
+              .margin({
+                top: 20
               })
-            }
-            .type(ButtonType.Capsule)
-            .margin({
-              top: 20
-            })
-            .backgroundColor($r('app.color.btn_bg'))
-            .width('40%')
-            .height('10%')
-            .onClick(() => {
-              if (this.index === 2) {
-                this.audioManager.play('letters/' + this.chars.toString().toUpperCase());
-              } else if (this.index === 3){
-                this.audioManager.play('letters/' + this.chars.toString());
-              } else {
-                this.audioManager.play(this.chars.toString());
-              }
-            })
+              .backgroundColor($r('app.color.btn_bg'))
+              .width('40%')
+              .height(this.isLandscape ? '20%' : '10%')
+              .onClick(() => {
+                if (this.index === 2) {
+                  this.audioManager.play('letters/' + this.chars.toString().toUpperCase());
+                } else if (this.index === 3){
+                  this.audioManager.play('letters/' + this.chars.toString());
+                } else {
+                  this.audioManager.play(this.chars.toString());
+                }
+              })
 
-            Button() {
-              MaokenText({
-                content: strFromRes($r('app.string.Change'), this.context),
+            Button($r('app.string.Change'))
+              .fontFamily('MaokenAssortedSans')
+              .fontColor($r('app.color.maoken_font_color'))
+              .fontSize(30)
+              .type(ButtonType.Capsule)
+              .margin({
+                top: 20
               })
-            }
-            .type(ButtonType.Capsule)
-            .margin({
-              top: 20
-            })
-            .backgroundColor($r('app.color.btn_bg'))
-            .width('40%')
-            .height('10%')
-            .onClick(() => {
-              this.updateChar();
-            })
+              .backgroundColor($r('app.color.btn_bg'))
+              .width('40%')
+              .height(this.isLandscape ? '20%' : '10%')
+              .onClick(() => {
+                this.updateChar();
+              })
           }
           .width('100%')
         }
