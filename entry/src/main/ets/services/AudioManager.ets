@@ -87,14 +87,16 @@ class AudioManager {
   // 释放资源
   release(): void {
     if (this.currentStreamId !== -1 && this.soundPool) {
-      this.soundPool.stop(this.currentStreamId);
+      this.soundPool.stop(this.currentStreamId).catch(() => {
+        console.error('sound pool stop error');
+      });
     }
-
     if (this.soundPool) {
-      this.soundPool.release();
+      this.soundPool.release().catch(() => {
+        console.error('sound pool release error');
+      });
       this.soundPool = null;
     }
-
     this.soundMap.clear();
   }
 }

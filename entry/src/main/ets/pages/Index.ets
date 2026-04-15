@@ -84,6 +84,7 @@ struct Index {
         })
       }
       .width('90%')
+      .height('100%')
       .margin({ top: 12 })
     }
     .title($r('app.string.mainTitle'),
