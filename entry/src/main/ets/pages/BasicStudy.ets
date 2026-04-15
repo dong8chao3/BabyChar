@@ -1,7 +1,7 @@
 import { CharGroupSelect } from '../components/CharGroupSelect';
-import { MaokenText } from '../components/MaokenText'
 import  AudioManager  from '../services/AudioManager'
 import { TextModifier } from '@kit.ArkUI';
+import { strFromRes } from '../utils/StrUtil';
 
 @Component
 export struct BasicStudy {
@@ -19,7 +19,7 @@ export struct BasicStudy {
 
   context = this.getUIContext().getHostContext();
   @State index: number = 0;
-  @State selectedLetterGroup: string = '拼音声母';
+  @State selectedLetterGroup: string = strFromRes($r('app.string.PinyinInitial'), this.context);
   @State charGroup: string[] = AudioManager.audioFiles.shengMu;
   private audioManager = AudioManager;
 
@@ -40,14 +40,6 @@ export struct BasicStudy {
 
   aboutToDisappear() {
     this.audioManager.release();
-  }
-
-  @Builder
-  customTitle() {
-    MaokenText({
-      content: $r('app.string.BasicStudyTitle'),
-      fontSize: 36
-    })
   }
 
   private updateCharGroup(): void {

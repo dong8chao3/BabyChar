@@ -2,7 +2,6 @@ import { CharGroupSelect } from '../components/CharGroupSelect'
 import  AudioManager  from '../services/AudioManager'
 import { TextModifier } from '@kit.ArkUI';
 import { strFromRes } from '../utils/StrUtil';
-import { window } from '@kit.ArkUI'
 import { common } from '@kit.AbilityKit'
 
 
@@ -27,7 +26,6 @@ export struct RandomStudyPage {
   @State selectedLetterGroup: string = strFromRes($r('app.string.PinyinInitial'), this.context);
   private audioManager = AudioManager;
   private aContext = this.context as common.UIAbilityContext;
-  private windowObj =  this.aContext.windowStage.getMainWindowSync();
 
   private updateChar(): void {
     if (this.index === 0) {
@@ -55,7 +53,6 @@ export struct RandomStudyPage {
   }
 
   aboutToDisappear() {
-    this.windowObj.off('windowSizeChange');
     this.audioManager.release();
   }
 
