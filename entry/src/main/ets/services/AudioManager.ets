@@ -8,6 +8,11 @@ class AudioManager {
   private soundMap: Map<string, number> = new Map();  // 名称 -> soundId
   private currentStreamId: number = -1;
   public audioFiles: AudioFiles = new AudioFiles();
+  private onPlayFinishCallback?: () => void;
+
+  setOnPlayFinishCallback(callback: () => void) {
+    this.onPlayFinishCallback = callback;
+  }
 
   // 初始化并加载所有音频
   async init(context: Context | undefined): Promise<void> {
@@ -82,6 +87,13 @@ class AudioManager {
       .catch((err: BusinessError) => {
         console.error(`Play failed: ${soundName}`, err);
       });
+
+    this.soundPool?.on('playFinished', () => {
+      console.info('Play finished');
+      if (this.onPlayFinishCallback) {
+        this.onPlayFinishCallback();
+      }
+    });
   }
 
   // 释放资源
