@@ -16,7 +16,7 @@ export struct CharGroupSelect {
 
   private symbolModifier: SymbolGlyphModifier =
     new SymbolGlyphModifier($r('sys.symbol.chevron_down'))
-    .fontColor([$r('app.color.maoken_font_color')]);
+    .fontColor([$r('app.color.app_font_color')]);
 
   // 使用接口类型
   private selectOptions: SelectOption[] = [
@@ -30,13 +30,13 @@ export struct CharGroupSelect {
     Select(this.selectOptions)
       .value(this.selectedValue)
       .selected(0)
-      .fontColor($r('app.color.maoken_font_color'))
-      .font({ family: 'MaokenAssortedSans', size: 16 })
-      .optionFontColor($r('app.color.maoken_font_color'))
-      .optionFont({ family: 'MaokenAssortedSans', size: 16 })
+      .fontColor($r('app.color.app_font_color'))
+      .font({ family: 'WenXinXiLe', size: 16 })
+      .optionFontColor($r('app.color.app_font_color'))
+      .optionFont({ family: 'WenXinXiLe', size: 16 })
       .selectedOptionBgColor($r('app.color.btn_bg'))
-      .selectedOptionFont({ family: 'MaokenAssortedSans', size: 16 })
-      .selectedOptionFontColor($r('app.color.maoken_font_color'))
+      .selectedOptionFont({ family: 'WenXinXiLe', size: 16 })
+      .selectedOptionFontColor($r('app.color.app_font_color'))
       .arrowModifier(this.symbolModifier)
       .divider(null)
       .width('100%')

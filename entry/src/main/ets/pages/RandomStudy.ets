@@ -31,7 +31,7 @@ export struct RandomStudyPage {
   @State isPlaying: boolean = false;
   @State textScale: number = 1.0;
   @State textTranslateY: number = 0;
-  @State textColor: ResourceColor = $r('app.color.maoken_font_color');
+  @State textColor: ResourceColor = $r('app.color.app_font_color');
   @State textOpacity: number = 1.0;
   @State textRotation: number = 0;
 
@@ -91,7 +91,7 @@ export struct RandomStudyPage {
       if (this.isPlaying) {
         this.textScale = 1.0;
         this.textTranslateY = 0;
-        this.textColor = $r('app.color.maoken_font_color');
+        this.textColor = $r('app.color.app_font_color');
         this.textOpacity = 1.0;
         this.textRotation = 0;
       }
@@ -151,8 +151,8 @@ export struct RandomStudyPage {
               })
 
             Button($r('app.string.Play'))
-              .fontFamily('MaokenAssortedSans')
-              .fontColor($r('app.color.maoken_font_color'))
+              .fontFamily('WenXinXiLe')
+              .fontColor($r('app.color.app_font_color'))
               .fontSize(30)
               .type(ButtonType.Capsule)
               .margin({ top: 20 })
@@ -173,8 +173,8 @@ export struct RandomStudyPage {
               })
 
             Button($r('app.string.Change'))
-              .fontFamily('MaokenAssortedSans')
-              .fontColor($r('app.color.maoken_font_color'))
+              .fontFamily('WenXinXiLe')
+              .fontColor($r('app.color.app_font_color'))
               .fontSize(30)
               .type(ButtonType.Capsule)
               .margin({ top: 20 })

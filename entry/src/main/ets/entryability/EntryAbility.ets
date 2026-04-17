@@ -34,10 +34,6 @@ export default class EntryAbility extends UIAbility {
         const uiContext = mainWindow.getUIContext();
 
         uiContext.getFont().registerFont({
-          familyName: 'MaokenAssortedSans',
-          familySrc: $rawfile('MaokenAssortedSans.otf')
-        });
-        uiContext.getFont().registerFont({
           familyName: 'WenXinXiLe',
           familySrc: $rawfile('WenXinXiLe.ttf')
         });

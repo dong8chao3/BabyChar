@@ -196,8 +196,8 @@ export struct BasicStudy {
               // 使用 Stack 布局实现按钮和动画效果的叠加
               Stack() {
                 Button(initial)
-                  .fontFamily('MaokenAssortedSans')
-                  .fontColor($r('app.color.maoken_font_color'))
+                  .fontFamily('WenXinXiLe')
+                  .fontColor($r('app.color.app_font_color'))
                   .fontSize(20)
                   .backgroundColor($r('app.color.btn_bg'))
                   .width('100%')

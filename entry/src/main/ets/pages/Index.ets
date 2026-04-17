@@ -14,14 +14,14 @@ struct Index {
   @Provide('titleModifier')
   titleModifier: TextModifier =
     new TextModifier()
-      .fontFamily('MaokenAssortedSans')
-      .fontColor($r('app.color.maoken_font_color'))
+      .fontFamily('WenXinXiLe')
+      .fontColor($r('app.color.app_font_color'))
       .fontSize(30)
 
   @Provide('symbolModifier')
   symbolModifier: SymbolGlyphModifier =
     new SymbolGlyphModifier($r('sys.symbol.chevron_left'))
-      .fontColor([$r('app.color.maoken_font_color')])
+      .fontColor([$r('app.color.app_font_color')])
       .fontSize(30);
 
   @Provide('isLandscape')
@@ -71,8 +71,8 @@ struct Index {
         ForEach(this.pages, (item: string) => {
           ListItem() {
             Button(item)
-              .fontColor($r('app.color.maoken_font_color'))
-              .fontFamily('MaokenAssortedSans')
+              .fontColor($r('app.color.app_font_color'))
+              .fontFamily('WenXinXiLe')
               .fontSize(36)
               .width('100%')
               .height(72)
