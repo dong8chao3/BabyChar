@@ -34,8 +34,7 @@ export struct BasicStudy {
   async aboutToAppear() {
     try {
       // 获取上下文并初始化 SoundPool
-      let context = this.getUIContext().getHostContext();
-      await this.audioManager.init(context);
+      await this.audioManager.init(this.context);
       this.updateCharGroup();
 
       // 注册音频播放完成的回调
@@ -220,8 +219,8 @@ export struct BasicStudy {
                     .strokeWidth(2)
                     .stroke(Color.Orange)
                     .scale({
-                      x: (this.animationScales.get(initial) || 1.0) * 1.5,
-                      y: (this.animationScales.get(initial) || 1.0) * 1.5
+                      x: (this.animationScales.get(initial) || 1.0) * 1.3,
+                      y: (this.animationScales.get(initial) || 1.0) * 1.3
                     })
                     .opacity(1 - ((this.animationScales.get(initial) || 1.0) - 1) / 0.3)
                 }
