@@ -55,6 +55,10 @@
     {
       "name": "AppName",
       "value": "BabyChar"
+    },
+    {
+      "name": "StatementPageTitle",
+      "value": "Children's Privacy Protection Statement"
     }
   ]
 }

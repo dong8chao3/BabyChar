@@ -3,6 +3,7 @@ import { BasicStudy } from './BasicStudy';
 import { strFromRes } from '../utils/StrUtil';
 import { SymbolGlyphModifier, TextModifier } from '@kit.ArkUI';
 import { mediaquery } from '@kit.ArkUI'
+import { StatementPage } from './Statement';
 
 
 @Entry
@@ -26,6 +27,9 @@ struct Index {
 
   @Provide('isLandscape')
   isLandscape: boolean = false;
+
+  @Provide('statementIsClicked')
+  statementIsClicked: boolean = false;
 
   private pages: Array<string> = [];
   private context?: Context = undefined;
@@ -62,30 +66,47 @@ struct Index {
       RandomStudyPage();
     } else if (name === strFromRes($r('app.string.BasicStudyTitle'), this.context)) {
       BasicStudy();
+    } else if (name === strFromRes($r('app.string.StatementPageTitle'), this.context)) {
+      StatementPage();
     }
   }
 
   build() {
     Navigation(this.navPathStack) {
-      List({ space: 12 }) {
-        ForEach(this.pages, (item: string) => {
-          ListItem() {
-            Button(item)
-              .fontColor($r('app.color.app_font_color'))
-              .fontFamily('WenXinXiLe')
-              .fontSize(36)
-              .width('100%')
-              .height(72)
-              .backgroundColor($r('app.color.btn_bg'))
-              .onClick(() => {
-                this.navPathStack.pushPath({ name: item });
-              })
+      Column() {
+          List({ space: 12 }) {
+            ForEach(this.pages, (item: string) => {
+              ListItem() {
+                Button(item)
+                  .fontColor($r('app.color.app_font_color'))
+                  .fontFamily('WenXinXiLe')
+                  .fontSize(36)
+                  .width('100%')
+                  .height(72)
+                  .backgroundColor($r('app.color.btn_bg'))
+                  .onClick(() => {
+                    this.navPathStack.pushPath({ name: item });
+                  })
+              }
+            })
           }
-        })
+          .width('90%')
+          .layoutWeight(1)  // 让List占据剩余空间
+
+          Text($r('app.string.StatementPageTitle'))
+            .fontFamily('WenXinXiLe')
+            .fontColor(Color.Blue)
+            .width('90%')
+            .textAlign(TextAlign.Center)
+            .margin({ bottom: 20 })
+            .onClick(() => {
+              if (!this.statementIsClicked) {
+                console.info("text clicked");
+                this.navPathStack.pushPath({ name: strFromRes($r('app.string.StatementPageTitle'), this.context)})
+              }
+              this.statementIsClicked = true;
+            })
       }
-      .width('90%')
-      .height('100%')
-      .margin({ top: 12 })
     }
     .title($r('app.string.mainTitle'),
       {

@@ -43,6 +43,10 @@
     {
       "name": "AppName",
       "value": "宝宝字母"
+    },
+    {
+      "name": "StatementPageTitle",
+      "value": "儿童隐私保护和举报"
     }
   ]
 }
