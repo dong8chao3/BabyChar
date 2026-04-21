@@ -177,7 +177,7 @@ export struct BasicStudy {
     NavDestination() {
       Flex({ direction: FlexDirection.Column, justifyContent: FlexAlign.Center }) {
         CharGroupSelect({
-          selectedValue: this.selectedLetterGroup,
+          selectedValue: $selectedLetterGroup,
           onSelectChange: (index: number, text?: string | undefined) => {
             console.info('Select:' + index);
             this.index = index;

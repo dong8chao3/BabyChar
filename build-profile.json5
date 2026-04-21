@@ -6,12 +6,12 @@
         "type": "HarmonyOS",
         "material": {
           "storeFile": "D:/HarmonyKeyStore/DC20260401.p12",
-          "storePassword": "0000001F208BDBFCB82E6CEA089FF81DF863E88EDAF33993E26EC438718A14A37FE8A9486BFE7182EBCAA914560058",
-          "keyAlias": "dckeyrelease",
-          "keyPassword": "0000001FFEC7C8398B7427BD09DA997A96FB4B11F1F7B21443DF68C15DCD3FF0421B0FF57B81CBF3E05FB3D58696D0",
+          "storePassword": "0000001F87D9F35FC02F5E69AF5ECC49684AD071293DB324F0C23101E085EDEA9200CE550EAF04C9863DA6FC2D61B4",
+          "keyAlias": "dckeystore",
+          "keyPassword": "0000001F3DFF39A3245D3E42FF2B3D7150019CC0B7C3211E0270C181E9C8A7D9B39B5698BA4B249CBF4DD60F868BB1",
           "signAlg": "SHA256withECDSA",
-          "profile": "D:/HarmonyKeyStore/BabyCharRelaseProfileRelease.p7b",
-          "certpath": "D:/HarmonyKeyStore/dcrelease.cer"
+          "profile": "D:/HarmonyKeyStore/BabyCharDebug.p7b",
+          "certpath": "D:/HarmonyKeyStore/DC20260401.cer"
         }
       }
     ],
